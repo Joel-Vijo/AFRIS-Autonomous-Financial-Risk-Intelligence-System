@@ -1,0 +1,71 @@
+# Core Framework
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+pydantic==2.9.2
+pydantic-settings==2.6.1
+
+# Database
+sqlalchemy==2.0.36
+asyncpg==0.30.0
+alembic==1.14.0
+aiosqlite==0.20.0          # SQLite for tests/dev
+
+# LLM & Agents
+langchain>=0.3.0,<0.4.0
+langchain-core>=0.3.20,<0.4.0
+langchain-openai>=0.2.0,<0.3.0
+langchain-anthropic>=0.3.0,<0.4.0
+langchain-ollama>=0.2.0,<0.3.0
+langchain-chroma>=0.1.0,<0.2.0
+langchain-community>=0.3.0,<0.4.0
+langchain-google-genai>=2.0.0,<3.0.0
+sentence-transformers>=2.3.0
+huggingface-hub>=0.18.0
+langgraph>=0.2.0,<0.3.0
+
+# Vector Store
+chromadb==0.5.20
+faiss-cpu==1.9.0.post1
+
+# NLP
+spacy==3.8.2
+
+# HTTP Client
+httpx==0.28.0
+
+# External Integrations
+# (opencorporates via httpx, no SDK needed)
+
+# MLflow
+mlflow==2.18.0
+
+# Task Queue
+celery==5.4.0
+redis==5.2.0
+
+# Logging
+structlog==24.4.0
+
+# Data Processing
+pandas==2.2.3
+joblib==1.4.2
+kaggle==1.6.17             # IBM AML dataset download
+
+# Evaluation
+scikit-learn==1.5.2
+ragas==0.2.6               # RAG evaluation (optional)
+
+# Testing
+pytest==8.3.3
+pytest-asyncio==0.24.0
+pytest-cov==6.0.0
+httpx==0.28.0              # TestClient
+
+# Dev Tools
+ruff==0.8.0
+black==24.10.0
+mypy==1.13.0
+
+# Frontend & Uploads
+python-multipart==0.0.18
+openpyxl==3.1.5

@@ -1,0 +1,88 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Cache and logs
+*.log
+logs/
+*.cache
+.cache/
+
+# Models and data (large files)
+models/*.pkl
+models/*.h5
+models/*.keras
+data/*.pkl
+data/*.faiss
+data/*.index
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Docker
+*.env.docker
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+*.cover
+
+# Alembic
+alembic/versions/*.pyc
+
+# Frontend (if building locally)
+node_modules/
+frontend/dist/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp

@@ -1,0 +1,150 @@
+version: "3.9"
+
+services:
+  # ─── FastAPI Application ────────────────────────────────────────────────────
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: afris-api:latest
+    container_name: afris-api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://afris:afris@postgres:5432/afris
+      - REDIS_URL=redis://redis:6379/0
+      - CHROMA_HOST=chromadb
+      - CHROMA_PORT=8000
+      - MLFLOW_TRACKING_URI=http://mlflow:5000
+      - VECTOR_STORE_TYPE=chroma
+    env_file:
+      - ../.env
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      chromadb:
+        condition: service_started
+    networks:
+      - afris-net
+    volumes:
+      - ../data:/app/data
+
+  # ─── PostgreSQL ─────────────────────────────────────────────────────────────
+  postgres:
+    image: postgres:15-alpine
+    container_name: afris-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: afris
+      POSTGRES_PASSWORD: afris
+      POSTGRES_DB: afris
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U afris"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - afris-net
+
+  # ─── Redis (task queue + caching) ───────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: afris-redis
+    restart: unless-stopped
+    command: redis-server --maxmemory 512mb --maxmemory-policy allkeys-lru
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - afris-net
+
+  # ─── ChromaDB (Vector Store) ─────────────────────────────────────────────
+  chromadb:
+    image: chromadb/chroma:latest
+    container_name: afris-chromadb
+    restart: unless-stopped
+    ports:
+      - "8001:8000"
+    volumes:
+      - chroma_data:/chroma/chroma
+    environment:
+      - ANONYMIZED_TELEMETRY=False
+      - CHROMA_SERVER_CORS_ALLOW_ORIGINS=["*"]
+    networks:
+      - afris-net
+
+  # ─── MLflow (Experiment Tracking) ───────────────────────────────────────────
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.13.0
+    container_name: afris-mlflow
+    restart: unless-stopped
+    command: >
+      mlflow server
+      --host 0.0.0.0
+      --port 5000
+      --backend-store-uri postgresql://afris:afris@postgres:5432/mlflow
+      --default-artifact-root /mlflow/artifacts
+    ports:
+      - "5001:5000"
+    volumes:
+      - mlflow_data:/mlflow/artifacts
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - afris-net
+
+  # ─── Prometheus (Metrics) ────────────────────────────────────────────────────
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: afris-prometheus
+    restart: unless-stopped
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.retention.time=15d"
+    networks:
+      - afris-net
+
+  # ─── Grafana (Dashboards) ────────────────────────────────────────────────────
+  grafana:
+    image: grafana/grafana:latest
+    container_name: afris-grafana
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=afris_admin
+      - GF_USERS_ALLOW_SIGN_UP=false
+    volumes:
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - prometheus
+    networks:
+      - afris-net
+
+volumes:
+  postgres_data:
+  chroma_data:
+  mlflow_data:
+  prometheus_data:
+  grafana_data:
+
+networks:
+  afris-net:
+    driver: bridge

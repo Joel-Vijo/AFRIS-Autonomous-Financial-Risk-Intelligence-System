@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AFRIS | Autonomous Financial Risk Intelligence System</title>
+    <meta name="description" content="AFRIS — Real-time transaction risk analysis powered by autonomous AI agents. Submit transactions, monitor analysis progress, and review compliance audit reports.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <div class="logo-mark">A</div>
+            <div>
+                <div class="logo-text">AFRIS</div>
+                <div class="logo-sub">Autonomous Financial Risk Intelligence</div>
+            </div>
+        </div>
+        <div class="header-actions">
+            <div class="status-indicator">
+                <span class="status-dot pulse"></span>
+                <span>System Online</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Live Stats Bar -->
+    <div class="stats-bar">
+        <div class="stat-item">
+            <i class="fas fa-layer-group"></i>
+            <div>
+                <div class="stat-value" id="stat-total">—</div>
+                <div class="stat-label">Total Transactions</div>
+            </div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+            <i class="fas fa-check-circle" style="color: var(--success-color)"></i>
+            <div>
+                <div class="stat-value" id="stat-completed">—</div>
+                <div class="stat-label">Completed</div>
+            </div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+            <i class="fas fa-spinner" style="color: var(--accent-primary)"></i>
+            <div>
+                <div class="stat-value" id="stat-processing">—</div>
+                <div class="stat-label">Processing</div>
+            </div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+            <i class="fas fa-exclamation-triangle" style="color: var(--danger-color)"></i>
+            <div>
+                <div class="stat-value" id="stat-failed">—</div>
+                <div class="stat-label">Failed</div>
+            </div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+            <i class="fas fa-fire" style="color: var(--warning-color)"></i>
+            <div>
+                <div class="stat-value" id="stat-high-risk">—</div>
+                <div class="stat-label">High Risk</div>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <div class="dashboard-grid">
+            <!-- Manual Entry Form -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-title"><i class="fas fa-pen-to-square"></i> Single Transaction</h2>
+                    <p class="panel-desc">Submit an individual transaction for immediate risk analysis.</p>
+                </div>
+                <form id="single-tx-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Sender Name</label>
+                            <input type="text" class="form-control" name="sender_name" id="sender_name" required placeholder="e.g. John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Receiver Name</label>
+                            <input type="text" class="form-control" name="receiver_name" id="receiver_name" required placeholder="e.g. Acme Corp">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Amount</label>
+                            <input type="number" step="0.01" min="0.01" class="form-control" name="amount" id="amount" required placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Currency</label>
+                            <select class="form-control" name="currency" id="currency">
+                                <option value="USD">USD</option>
+                                <option value="EUR">EUR</option>
+                                <option value="GBP">GBP</option>
+                                <option value="JPY">JPY</option>
+                                <option value="CHF">CHF</option>
+                                <option value="CAD">CAD</option>
+                                <option value="AUD">AUD</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Description / Purpose</label>
+                        <input type="text" class="form-control" name="description" id="description" placeholder="e.g. Consulting fees for Q4 restructuring">
+                    </div>
+                    <button type="submit" class="btn" id="submit-single-btn">
+                        <i class="fas fa-bolt"></i> Analyze Transaction
+                    </button>
+                </form>
+            </div>
+
+            <!-- Bulk Upload -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-title"><i class="fas fa-file-csv"></i> Bulk Upload</h2>
+                    <p class="panel-desc">Upload a CSV or Excel file to process multiple transactions in parallel.</p>
+                </div>
+                <div class="upload-zone" id="drop-zone" onclick="document.getElementById('file-input').click()">
+                    <i class="fas fa-cloud-arrow-up upload-icon"></i>
+                    <div class="upload-text">Drag and drop your file here</div>
+                    <div class="upload-subtext">Supports .csv and .xlsx — up to 500 rows</div>
+                    <input type="file" id="file-input" accept=".csv, .xlsx" style="display: none;">
+                    <button class="btn btn-secondary" style="margin-top: 0.5rem; width: auto;" onclick="event.stopPropagation(); document.getElementById('file-input').click()">
+                        <i class="fas fa-folder-open"></i> Browse Files
+                    </button>
+                </div>
+                <div id="upload-progress" style="display: none; margin-top: 1rem;">
+                    <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.5rem;">
+                        <span id="upload-status-text">Uploading...</span>
+                        <span id="upload-pct">0%</span>
+                    </div>
+                    <div style="width: 100%; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px;">
+                        <div id="upload-bar" style="width: 0%; height: 100%; background: var(--accent-primary); border-radius: 3px; transition: width 0.4s ease;"></div>
+                    </div>
+                </div>
+
+                <div class="template-section">
+                    <div class="template-label"><i class="fas fa-info-circle"></i> Required CSV columns:</div>
+                    <div class="template-cols">
+                        <code>sender_name</code>
+                        <code>receiver_name</code>
+                        <code>amount</code>
+                        <code>currency</code>
+                        <code>description</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transactions Table -->
+        <div class="transactions-section">
+            <div class="section-header">
+                <h2 class="panel-title"><i class="fas fa-list-check"></i> Recent Analyses</h2>
+                <div style="display: flex; gap: 1rem; align-items: center;">
+                    <select class="filter-select" id="status-filter">
+                        <option value="">All Statuses</option>
+                        <option value="queued">Queued</option>
+                        <option value="processing">Processing</option>
+                        <option value="completed">Completed</option>
+                        <option value="failed">Failed</option>
+                    </select>
+                    <button class="btn btn-secondary" id="refresh-btn" style="width: auto; padding: 0.5rem 1rem;">
+                        <i class="fas fa-rotate-right"></i> Refresh
+                    </button>
+                </div>
+            </div>
+            <div class="table-container">
+                <table id="transactions-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Date</th>
+                            <th>Sender</th>
+                            <th>Receiver</th>
+                            <th>Amount</th>
+                            <th>Risk Score</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactions-body">
+                        <tr><td colspan="8" class="table-empty"><i class="fas fa-spinner fa-spin"></i> Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Report Modal -->
+    <div class="modal-overlay" id="report-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-file-shield" style="color: var(--accent-primary); margin-right: 8px;"></i>Compliance Audit Report</h3>
+                <button class="modal-close" id="modal-close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Risk score summary bar -->
+                <div id="report-summary" style="display:none;" class="report-summary-bar">
+                    <div class="summary-score">
+                        <div class="score-ring" id="score-ring">
+                            <svg viewBox="0 0 36 36" class="score-svg">
+                                <path class="score-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                <path class="score-fill" id="score-circle" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                            </svg>
+                            <div class="score-value" id="summary-score">—</div>
+                        </div>
+                        <div class="risk-level-label" id="summary-risk-level">—</div>
+                    </div>
+                    <div class="summary-info">
+                        <div class="summary-executive" id="summary-executive"></div>
+                    </div>
+                </div>
+
+                <div id="report-content" class="report-markdown">
+                    <div class="loading-report"><i class="fas fa-spinner fa-spin"></i> Loading report...</div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()" style="width: auto;">Close</button>
+                <button class="btn" id="download-report-btn" style="width: auto;"><i class="fas fa-download"></i> Download Report</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Marked.js for rendering markdown -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

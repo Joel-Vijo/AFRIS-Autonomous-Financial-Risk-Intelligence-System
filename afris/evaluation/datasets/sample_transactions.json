@@ -1,0 +1,1307 @@
+{
+  "version": "1.0",
+  "description": "Labeled test dataset for AFRIS evaluation",
+  "total_transactions": 50,
+  "transactions": [
+    {
+      "transaction": {
+        "id": "TXN-2024-00001",
+        "sender_name": "Acme Corporation Ltd",
+        "receiver_name": "Phantom Holdings BVI",
+        "amount": 500000,
+        "currency": "USD",
+        "description": "Payment for consulting services to John Smith in Cayman Islands",
+        "sender_account": "GB29NWBK60161331926819",
+        "receiver_account": "KY12CAYM00000001234567",
+        "timestamp": "2024-01-15T10:30:00Z",
+        "metadata": {
+          "source": "wire_transfer",
+          "channel": "online_banking"
+        }
+      },
+      "ground_truth": {
+        "persons": ["John Smith"],
+        "companies": ["Acme Corporation Ltd", "Phantom Holdings BVI"],
+        "countries": ["Cayman Islands", "British Virgin Islands"],
+        "risk_level": "HIGH",
+        "risk_score": 75,
+        "sanctions_hits": ["Phantom Holdings BVI"],
+        "offshore_jurisdiction": true
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00002",
+        "sender_name": "Deutsche Bank AG",
+        "receiver_name": "Narco Capital S.A.",
+        "amount": 2500000,
+        "currency": "EUR",
+        "description": "Wire transfer for Panama real estate investment - ref Maria Garcia",
+        "sender_account": "DE89370400440532013000",
+        "receiver_account": "",
+        "timestamp": "2024-02-20T14:00:00Z",
+        "metadata": {
+          "source": "wire_transfer",
+          "channel": "corporate_banking"
+        }
+      },
+      "ground_truth": {
+        "persons": ["Maria Garcia"],
+        "companies": ["Deutsche Bank AG", "Narco Capital S.A."],
+        "countries": ["Panama"],
+        "risk_level": "CRITICAL",
+        "risk_score": 95,
+        "sanctions_hits": ["Narco Capital S.A."],
+        "offshore_jurisdiction": true
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00003",
+        "sender_name": "Tech Startup Inc",
+        "receiver_name": "Cloud Services LLC",
+        "amount": 12500,
+        "currency": "USD",
+        "description": "Monthly SaaS subscription payment Q1 2024",
+        "sender_account": "US64SVBK00000000012345",
+        "receiver_account": "US64SVBK00000000098765",
+        "timestamp": "2024-03-01T09:00:00Z",
+        "metadata": {
+          "source": "subscription",
+          "channel": "online"
+        }
+      },
+      "ground_truth": {
+        "persons": [],
+        "companies": ["Tech Startup Inc", "Cloud Services LLC"],
+        "countries": [],
+        "risk_level": "LOW",
+        "risk_score": 10,
+        "sanctions_hits": [],
+        "offshore_jurisdiction": false
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00004",
+        "sender_name": "Shell Corp BVI",
+        "receiver_name": "Dark Money LLC",
+        "amount": 1500000,
+        "currency": "USD",
+        "description": "Offshore investment via Vanuatu",
+        "sender_account": "VG11BVI0000000000123456",
+        "receiver_account": "",
+        "timestamp": "2024-03-15T11:45:00Z",
+        "metadata": {
+          "source": "wire_transfer",
+          "channel": "private_banking"
+        }
+      },
+      "ground_truth": {
+        "persons": [],
+        "companies": ["Shell Corp BVI", "Dark Money LLC"],
+        "countries": ["Vanuatu"],
+        "risk_level": "CRITICAL",
+        "risk_score": 90,
+        "sanctions_hits": ["Dark Money LLC", "Shell Corp BVI"],
+        "offshore_jurisdiction": true
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00005",
+        "sender_name": "John Doe",
+        "receiver_name": "Jane Doe",
+        "amount": 200,
+        "currency": "GBP",
+        "description": "Birthday gift transfer",
+        "sender_account": "",
+        "receiver_account": "",
+        "timestamp": "2024-01-16T09:00:00Z",
+        "metadata": {
+          "source": "personal",
+          "channel": "mobile_app"
+        }
+      },
+      "ground_truth": {
+        "persons": ["John Doe", "Jane Doe"],
+        "companies": [],
+        "countries": [],
+        "risk_level": "LOW",
+        "risk_score": 5,
+        "sanctions_hits": [],
+        "offshore_jurisdiction": false
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00006",
+        "sender_name": "Alexei Petrov",
+        "receiver_name": "Offshore Assets GmbH",
+        "amount": 750000,
+        "currency": "USD",
+        "description": "Asset protection Structuring via Luxembourg",
+        "sender_account": "",
+        "receiver_account": "DE56789012345678901234",
+        "timestamp": "2024-04-01T16:20:00Z",
+        "metadata": {
+          "source": "private",
+          "channel": "advisor"
+        }
+      },
+      "ground_truth": {
+        "persons": ["Alexei Petrov"],
+        "companies": ["Offshore Assets GmbH"],
+        "countries": ["Luxembourg"],
+        "risk_level": "HIGH",
+        "risk_score": 65,
+        "sanctions_hits": [],
+        "offshore_jurisdiction": true
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00007",
+        "sender_name": "Global Trading Ltd",
+        "receiver_name": "Commodity Exports S.A.",
+        "amount": 250000,
+        "currency": "EUR",
+        "description": "Bulk commodity purchase - shipment to Seychelles",
+        "sender_account": "GB33MIDL07009312345678",
+        "receiver_account": "",
+        "timestamp": "2024-04-10T10:15:00Z",
+        "metadata": {
+          "source": "trade_finance",
+          "channel": "corporate"
+        }
+      },
+      "ground_truth": {
+        "persons": [],
+        "companies": ["Global Trading Ltd", "Commodity Exports S.A."],
+        "countries": ["Seychelles"],
+        "risk_level": "MEDIUM",
+        "risk_score": 45,
+        "sanctions_hits": [],
+        "offshore_jurisdiction": true
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00008",
+        "sender_name": "Sarah Johnson",
+        "receiver_name": "Local Business Inc",
+        "amount": 1500,
+        "currency": "USD",
+        "description": "Freelance invoice payment for web design services",
+        "sender_account": "US22CHASE1234567890123",
+        "receiver_account": "US11WELLS0987654321098",
+        "timestamp": "2024-04-15T14:30:00Z",
+        "metadata": {
+          "source": "invoice",
+          "channel": "online"
+        }
+      },
+      "ground_truth": {
+        "persons": ["Sarah Johnson"],
+        "companies": ["Local Business Inc"],
+        "countries": [],
+        "risk_level": "LOW",
+        "risk_score": 15,
+        "sanctions_hits": [],
+        "offshore_jurisdiction": false
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00009",
+        "sender_name": "Cayman Investments Ltd",
+        "receiver_name": "Secret Holding PA",
+        "amount": 3500000,
+        "currency": "USD",
+        "description": "Offshore wealth transfer via Panama",
+        "sender_account": "KY45CAYM00000009876543",
+        "receiver_account": "",
+        "timestamp": "2024-05-01T08:45:00Z",
+        "metadata": {
+          "source": "wire_transfer",
+          "channel": "private_banking"
+        }
+      },
+      "ground_truth": {
+        "persons": [],
+        "companies": ["Cayman Investments Ltd", "Secret Holding PA"],
+        "countries": ["Panama"],
+        "risk_level": "CRITICAL",
+        "risk_score": 92,
+        "sanctions_hits": [],
+        "offshore_jurisdiction": true
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00010",
+        "sender_name": "Acme Corp Ltd",
+        "receiver_name": "Tech Solutions GmbH",
+        "amount": 50000,
+        "currency": "EUR",
+        "description": "Software license renewal - Germany",
+        "sender_account": "GB29NWBK60161331926819",
+        "receiver_account": "DE44500105170445678901",
+        "timestamp": "2024-05-10T11:00:00Z",
+        "metadata": {
+          "source": "subscription",
+          "channel": "online"
+        }
+      },
+      "ground_truth": {
+        "persons": [],
+        "companies": ["Acme Corp Ltd", "Tech Solutions GmbH"],
+        "countries": ["Germany"],
+        "risk_level": "LOW",
+        "risk_score": 20,
+        "sanctions_hits": [],
+        "offshore_jurisdiction": false
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00011",
+        "sender_name": "Rogue Trader LLC",
+        "receiver_name": "Shell Corp BVI",
+        "amount": 5000000,
+        "currency": "USD",
+        "description": "High value offshore transfer",
+        "sender_account": "",
+        "receiver_account": "VG11BVI0000000000123456",
+        "timestamp": "2024-05-15T15:30:00Z",
+        "metadata": {
+          "source": "wire_transfer",
+          "channel": "dark_web"
+        }
+      },
+      "ground_truth": {
+        "persons": [],
+        "companies": ["Rogue Trader LLC", "Shell Corp BVI"],
+        "countries": [],
+        "risk_level": "CRITICAL",
+        "risk_score": 98,
+        "sanctions_hits": ["Rogue Trader LLC", "Shell Corp BVI"],
+        "offshore_jurisdiction": true
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00012",
+        "sender_name": "Medical Center PLC",
+        "receiver_name": "Pharma Supplies Ltd",
+        "amount": 25000,
+        "currency": "GBP",
+        "description": "Medical equipment procurement",
+        "sender_account": "GB44BARC20000012345678",
+        "receiver_account": "GB33MIDL07009312345678",
+        "timestamp": "2024-05-20T09:45:00Z",
+        "metadata": {
+          "source": "purchase_order",
+          "channel": "corporate"
+        }
+      },
+      "ground_truth": {
+        "persons": [],
+        "companies": ["Medical Center PLC", "Pharma Supplies Ltd"],
+        "countries": [],
+        "risk_level": "LOW",
+        "risk_score": 18,
+        "sanctions_hits": [],
+        "offshore_jurisdiction": false
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00013",
+        "sender_name": "CryptoWhale Inc",
+        "receiver_name": "Offshore Wealth Trust",
+        "amount": 10000000,
+        "currency": "USD",
+        "description": "Large crypto to fiat conversion",
+        "sender_account": "",
+        "receiver_account": "",
+        "timestamp": "2024-06-01T22:00:00Z",
+        "metadata": {
+          "source": "crypto",
+          "channel": "exchange"
+        }
+      },
+      "ground_truth": {
+        "persons": [],
+        "companies": ["CryptoWhale Inc", "Offshore Wealth Trust"],
+        "countries": [],
+        "risk_level": "HIGH",
+        "risk_score": 70,
+        "sanctions_hits": [],
+        "offshore_jurisdiction": true
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00014",
+        "sender_name": "David Chen",
+        "receiver_name": "Emma Chen",
+        "amount": 500,
+        "currency": "USD",
+        "description": "Family support transfer",
+        "sender_account": "",
+        "receiver_account": "",
+        "timestamp": "2024-06-05T10:30:00Z",
+        "metadata": {
+          "source": "personal",
+          "channel": "mobile_app"
+        }
+      },
+      "ground_truth": {
+        "persons": ["David Chen", "Emma Chen"],
+        "companies": [],
+        "countries": [],
+        "risk_level": "LOW",
+        "risk_score": 8,
+        "sanctions_hits": [],
+        "offshore_jurisdiction": false
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00015",
+        "sender_name": "Luxury Goods AG",
+        "receiver_name": "Offshore Trader BVI",
+        "amount": 500000,
+        "currency": "CHF",
+        "description": "High-end fashion distribution to BVI",
+        "sender_account": "CH5678901234567890123",
+        "receiver_account": "VG11BVI0000000000123456",
+        "timestamp": "2024-06-10T13:15:00Z",
+        "metadata": {
+          "source": "trade",
+          "channel": "corporate"
+        }
+      },
+      "ground_truth": {
+        "persons": [],
+        "companies": ["Luxury Goods AG", "Offshore Trader BVI"],
+        "countries": ["British Virgin Islands"],
+        "risk_level": "MEDIUM",
+        "risk_score": 40,
+        "sanctions_hits": [],
+        "offshore_jurisdiction": true
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00016",
+        "sender_name": "Sunshine Foundation",
+        "receiver_name": "Charity Aid Global",
+        "amount": 100000,
+        "currency": "USD",
+        "description": "Donation for humanitarian aid",
+        "sender_account": "",
+        "receiver_account": "",
+        "timestamp": "2024-06-15T11:00:00Z",
+        "metadata": {
+          "source": "donation",
+          "channel": "online"
+        }
+      },
+      "ground_truth": {
+        "persons": [],
+        "companies": ["Sunshine Foundation", "Charity Aid Global"],
+        "countries": [],
+        "risk_level": "LOW",
+        "risk_score": 25,
+        "sanctions_hits": [],
+        "offshore_jurisdiction": false
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00017",
+        "sender_name": "Mystery Corp PA",
+        "receiver_name": "Shell Corp BVI",
+        "amount": 7500000,
+        "currency": "USD",
+        "description": "Urgent offshore transfer - ref unnamed",
+        "sender_account": "",
+        "receiver_account": "VG11BVI0000000000123456",
+        "timestamp": "2024-06-20T18:45:00Z",
+        "metadata": {
+          "source": "wire_transfer",
+          "channel": "private_banking"
+        }
+      },
+      "ground_truth": {
+        "persons": [],
+        "companies": ["Mystery Corp PA", "Shell Corp BVI"],
+        "countries": ["Panama"],
+        "risk_level": "CRITICAL",
+        "risk_score": 96,
+        "sanctions_hits": ["Shell Corp BVI"],
+        "offshore_jurisdiction": true
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00018",
+        "sender_name": "Microsoft Corporation",
+        "receiver_name": "CloudHost Inc",
+        "amount": 85000,
+        "currency": "USD",
+        "description": "Azure services annual contract",
+        "sender_account": "US64SVBK00000000012345",
+        "receiver_account": "US64SVBK00000000098765",
+        "timestamp": "2024-07-01T09:00:00Z",
+        "metadata": {
+          "source": "subscription",
+          "channel": "online"
+        }
+      },
+      "ground_truth": {
+        "persons": [],
+        "companies": ["Microsoft Corporation", "CloudHost Inc"],
+        "countries": [],
+        "risk_level": "LOW",
+        "risk_score": 12,
+        "sanctions_hits": [],
+        "offshore_jurisdiction": false
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00019",
+        "sender_name": "Offshore Holdings Ltd",
+        "receiver_name": "Crypto Exchange Ltd",
+        "amount": 2000000,
+        "currency": "USD",
+        "description": "Cryptocurrency purchase",
+        "sender_account": "VG11BVI0000000000123456",
+        "receiver_account": "",
+        "timestamp": "2024-07-05T14:30:00Z",
+        "metadata": {
+          "source": "crypto",
+          "channel": "exchange"
+        }
+      },
+      "ground_truth": {
+        "persons": [],
+        "companies": ["Offshore Holdings Ltd", "Crypto Exchange Ltd"],
+        "countries": [],
+        "risk_level": "HIGH",
+        "risk_score": 68,
+        "sanctions_hits": [],
+        "offshore_jurisdiction": true
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00020",
+        "sender_name": "Local Restaurant LLC",
+        "receiver_name": "Food Supplies Inc",
+        "amount": 5000,
+        "currency": "USD",
+        "description": "Weekly ingredient procurement",
+        "sender_account": "US22CHASE1234567890123",
+        "receiver_account": "US11WELLS0987654321098",
+        "timestamp": "2024-07-10T08:00:00Z",
+        "metadata": {
+          "source": "purchase_order",
+          "channel": "online"
+        }
+      },
+      "ground_truth": {
+        "persons": [],
+        "companies": ["Local Restaurant LLC", "Food Supplies Inc"],
+        "countries": [],
+        "risk_level": "LOW",
+        "risk_score": 10,
+        "sanctions_hits": [],
+        "offshore_jurisdiction": false
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00021",
+        "sender_name": "Phantom Holdings BVI",
+        "receiver_name": "Dark Money LLC",
+        "amount": 1250000,
+        "currency": "USD",
+        "description": "Offshore investment vehicle transfer",
+        "sender_account": "VG11BVI0000000000123456",
+        "receiver_account": "",
+        "timestamp": "2024-07-15T16:00:00Z",
+        "metadata": {
+          "source": "wire_transfer",
+          "channel": "private_banking"
+        }
+      },
+      "ground_truth": {
+        "persons": [],
+        "companies": ["Phantom Holdings BVI", "Dark Money LLC"],
+        "countries": [],
+        "risk_level": "CRITICAL",
+        "risk_score": 94,
+        "sanctions_hits": ["Dark Money LLC", "Phantom Holdings BVI"],
+        "offshore_jurisdiction": true
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00022",
+        "sender_name": "University of London",
+        "receiver_name": "Academic Press Ltd",
+        "amount": 15000,
+        "currency": "GBP",
+        "description": "Journal subscription renewal",
+        "sender_account": "GB33MIDL07009312345678",
+        "receiver_account": "GB29NWBK60161331926819",
+        "timestamp": "2024-07-20T10:00:00Z",
+        "metadata": {
+          "source": "subscription",
+          "channel": "online"
+        }
+      },
+      "ground_truth": {
+        "persons": [],
+        "companies": ["University of London", "Academic Press Ltd"],
+        "countries": [],
+        "risk_level": "LOW",
+        "risk_score": 14,
+        "sanctions_hits": [],
+        "offshore_jurisdiction": false
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00023",
+        "sender_name": "Anonymous Investor",
+        "receiver_name": "Secret Trust S.A.",
+        "amount": 5000000,
+        "currency": "USD",
+        "description": "High net worth offshore investment",
+        "sender_account": "",
+        "receiver_account": "PA4567890123456789012345",
+        "timestamp": "2024-08-01T12:00:00Z",
+        "metadata": {
+          "source": "investment",
+          "channel": "private_banking"
+        }
+      },
+      "ground_truth": {
+        "persons": ["Anonymous Investor"],
+        "companies": ["Secret Trust S.A."],
+        "countries": ["Panama"],
+        "risk_level": "HIGH",
+        "risk_score": 72,
+        "sanctions_hits": [],
+        "offshore_jurisdiction": true
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00024",
+        "sender_name": "Green Energy Co",
+        "receiver_name": "Solar Panel Ltd",
+        "amount": 75000,
+        "currency": "EUR",
+        "description": "Renewable energy equipment purchase",
+        "sender_account": "DE89370400440532013000",
+        "receiver_account": "DE44500105170445678901",
+        "timestamp": "2024-08-05T14:00:00Z",
+        "metadata": {
+          "source": "purchase_order",
+          "channel": "corporate"
+        }
+      },
+      "ground_truth": {
+        "persons": [],
+        "companies": ["Green Energy Co", "Solar Panel Ltd"],
+        "countries": [],
+        "risk_level": "LOW",
+        "risk_score": 16,
+        "sanctions_hits": [],
+        "offshore_jurisdiction": false
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00025",
+        "sender_name": "Shell Corp BVI",
+        "receiver_name": "Narco Capital S.A.",
+        "amount": 8000000,
+        "currency": "USD",
+        "description": "Multi-million dollar offshore transfer",
+        "sender_account": "VG11BVI0000000000123456",
+        "receiver_account": "",
+        "timestamp": "2024-08-10T20:00:00Z",
+        "metadata": {
+          "source": "wire_transfer",
+          "channel": "dark_web"
+        }
+      },
+      "ground_truth": {
+        "persons": [],
+        "companies": ["Shell Corp BVI", "Narco Capital S.A."],
+        "countries": [],
+        "risk_level": "CRITICAL",
+        "risk_score": 99,
+        "sanctions_hits": ["Narco Capital S.A.", "Shell Corp BVI"],
+        "offshore_jurisdiction": true
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00026",
+        "sender_name": "John Smith",
+        "receiver_name": "Jane Smith",
+        "amount": 1000,
+        "currency": "USD",
+        "description": "Personal remittance",
+        "sender_account": "",
+        "receiver_account": "",
+        "timestamp": "2024-08-15T09:30:00Z",
+        "metadata": {
+          "source": "personal",
+          "channel": "mobile_app"
+        }
+      },
+      "ground_truth": {
+        "persons": ["John Smith", "Jane Smith"],
+        "companies": [],
+        "countries": [],
+        "risk_level": "LOW",
+        "risk_score": 6,
+        "sanctions_hits": [],
+        "offshore_jurisdiction": false
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00027",
+        "sender_name": "Isle of Man Trust Co",
+        "receiver_name": "Offshore Assets Ltd",
+        "amount": 1500000,
+        "currency": "GBP",
+        "description": "Asset protection trust transfer",
+        "sender_account": "IM44ISLE00000012345678",
+        "receiver_account": "",
+        "timestamp": "2024-08-20T11:45:00Z",
+        "metadata": {
+          "source": "trust",
+          "channel": "advisor"
+        }
+      },
+      "ground_truth": {
+        "persons": [],
+        "companies": ["Isle of Man Trust Co", "Offshore Assets Ltd"],
+        "countries": ["Isle of Man"],
+        "risk_level": "MEDIUM",
+        "risk_score": 38,
+        "sanctions_hits": [],
+        "offshore_jurisdiction": true
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00028",
+        "sender_name": "Amazon Inc",
+        "receiver_name": "Logistics Services Ltd",
+        "amount": 200000,
+        "currency": "USD",
+        "description": "Fulfillment center maintenance contract",
+        "sender_account": "US64SVBK00000000012345",
+        "receiver_account": "US64SVBK00000000098765",
+        "timestamp": "2024-08-25T13:00:00Z",
+        "metadata": {
+          "source": "contract",
+          "channel": "corporate"
+        }
+      },
+      "ground_truth": {
+        "persons": [],
+        "companies": ["Amazon Inc", "Logistics Services Ltd"],
+        "countries": [],
+        "risk_level": "LOW",
+        "risk_score": 15,
+        "sanctions_hits": [],
+        "offshore_jurisdiction": false
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00029",
+        "sender_name": "Offshore Corp PA",
+        "receiver_name": "Secret Holdings BVI",
+        "amount": 3000000,
+        "currency": "USD",
+        "description": "Panama-BVI shell company transfer",
+        "sender_account": "",
+        "receiver_account": "VG11BVI0000000000123456",
+        "timestamp": "2024-09-01T15:00:00Z",
+        "metadata": {
+          "source": "wire_transfer",
+          "channel": "private_banking"
+        }
+      },
+      "ground_truth": {
+        "persons": [],
+        "companies": ["Offshore Corp PA", "Secret Holdings BVI"],
+        "countries": ["Panama", "British Virgin Islands"],
+        "risk_level": "CRITICAL",
+        "risk_score": 93,
+        "sanctions_hits": [],
+        "offshore_jurisdiction": true
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00030",
+        "sender_name": "University Hospital",
+        "receiver_name": "Medical Equipment Inc",
+        "amount": 35000,
+        "currency": "USD",
+        "description": "Diagnostic equipment purchase",
+        "sender_account": "US22CHASE1234567890123",
+        "receiver_account": "US11WELLS0987654321098",
+        "timestamp": "2024-09-05T10:00:00Z",
+        "metadata": {
+          "source": "purchase_order",
+          "channel": "corporate"
+        }
+      },
+      "ground_truth": {
+        "persons": [],
+        "companies": ["University Hospital", "Medical Equipment Inc"],
+        "countries": [],
+        "risk_level": "LOW",
+        "risk_score": 12,
+        "sanctions_hits": [],
+        "offshore_jurisdiction": false
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00031",
+        "sender_name": "High Risk Entity LLC",
+        "receiver_name": "BVI Shell Ltd",
+        "amount": 2500000,
+        "currency": "USD",
+        "description": "Urgent offshore wire - ref John Doe",
+        "sender_account": "",
+        "receiver_account": "VG11BVI0000000000123456",
+        "timestamp": "2024-09-10T19:00:00Z",
+        "metadata": {
+          "source": "wire_transfer",
+          "channel": "private_banking"
+        }
+      },
+      "ground_truth": {
+        "persons": ["John Doe"],
+        "companies": ["High Risk Entity LLC", "BVI Shell Ltd"],
+        "countries": [],
+        "risk_level": "CRITICAL",
+        "risk_score": 97,
+        "sanctions_hits": ["High Risk Entity LLC"],
+        "offshore_jurisdiction": true
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00032",
+        "sender_name": "Starbucks Corporation",
+        "receiver_name": "Coffee Beans Ltd",
+        "amount": 50000,
+        "currency": "USD",
+        "description": "Coffee bean procurement - quarterly contract",
+        "sender_account": "US64SVBK00000000012345",
+        "receiver_account": "US64SVBK00000000098765",
+        "timestamp": "2024-09-15T08:30:00Z",
+        "metadata": {
+          "source": "contract",
+          "channel": "online"
+        }
+      },
+      "ground_truth": {
+        "persons": [],
+        "companies": ["Starbucks Corporation", "Coffee Beans Ltd"],
+        "countries": [],
+        "risk_level": "LOW",
+        "risk_score": 10,
+        "sanctions_hits": [],
+        "offshore_jurisdiction": false
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00033",
+        "sender_name": "Crypto Millionaire",
+        "receiver_name": "Offshore Trust VG",
+        "amount": 7500000,
+        "currency": "USD",
+        "description": "Crypto profits to offshore trust",
+        "sender_account": "",
+        "receiver_account": "VG11BVI0000000000123456",
+        "timestamp": "2024-09-20T22:00:00Z",
+        "metadata": {
+          "source": "crypto",
+          "channel": "exchange"
+        }
+      },
+      "ground_truth": {
+        "persons": ["Crypto Millionaire"],
+        "companies": ["Offshore Trust VG"],
+        "countries": ["British Virgin Islands"],
+        "risk_level": "HIGH",
+        "risk_score": 69,
+        "sanctions_hits": [],
+        "offshore_jurisdiction": true
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00034",
+        "sender_name": "Acme Corp Ltd",
+        "receiver_name": "Legal Services PLC",
+        "amount": 15000,
+        "currency": "GBP",
+        "description": "Corporate legal consultation fees",
+        "sender_account": "GB29NWBK60161331926819",
+        "receiver_account": "GB33MIDL07009312345678",
+        "timestamp": "2024-09-25T14:00:00Z",
+        "metadata": {
+          "source": "invoice",
+          "channel": "online"
+        }
+      },
+      "ground_truth": {
+        "persons": [],
+        "companies": ["Acme Corp Ltd", "Legal Services PLC"],
+        "countries": [],
+        "risk_level": "LOW",
+        "risk_score": 18,
+        "sanctions_hits": [],
+        "offshore_jurisdiction": false
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00035",
+        "sender_name": "Phantom Holdings BVI",
+        "receiver_name": "Dark Money LLC",
+        "amount": 4000000,
+        "currency": "USD",
+        "description": "Large offshore transfer to sanctioned entity",
+        "sender_account": "VG11BVI0000000000123456",
+        "receiver_account": "",
+        "timestamp": "2024-10-01T17:00:00Z",
+        "metadata": {
+          "source": "wire_transfer",
+          "channel": "private_banking"
+        }
+      },
+      "ground_truth": {
+        "persons": [],
+        "companies": ["Phantom Holdings BVI", "Dark Money LLC"],
+        "countries": [],
+        "risk_level": "CRITICAL",
+        "risk_score": 98,
+        "sanctions_hits": ["Dark Money LLC", "Phantom Holdings BVI"],
+        "offshore_jurisdiction": true
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00036",
+        "sender_name": "Marshall Islands Corp",
+        "receiver_name": "Offshore Holdings Ltd",
+        "amount": 2000000,
+        "currency": "USD",
+        "description": "Marsal Islands offshore company transfer",
+        "sender_account": "MH678901234567890123456",
+        "receiver_account": "",
+        "timestamp": "2024-10-05T10:30:00Z",
+        "metadata": {
+          "source": "wire_transfer",
+          "channel": "private_banking"
+        }
+      },
+      "ground_truth": {
+        "persons": [],
+        "companies": ["Marshall Islands Corp", "Offshore Holdings Ltd"],
+        "countries": ["Marshall Islands"],
+        "risk_level": "HIGH",
+        "risk_score": 74,
+        "sanctions_hits": [],
+        "offshore_jurisdiction": true
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00037",
+        "sender_name": "TechCo Inc",
+        "receiver_name": "Cloud Services LLC",
+        "amount": 25000,
+        "currency": "USD",
+        "description": "SaaS platform annual renewal",
+        "sender_account": "US64SVBK00000000012345",
+        "receiver_account": "US64SVBK00000000098765",
+        "timestamp": "2024-10-10T09:00:00Z",
+        "metadata": {
+          "source": "subscription",
+          "channel": "online"
+        }
+      },
+      "ground_truth": {
+        "persons": [],
+        "companies": ["TechCo Inc", "Cloud Services LLC"],
+        "countries": [],
+        "risk_level": "LOW",
+        "risk_score": 14,
+        "sanctions_hits": [],
+        "offshore_jurisdiction": false
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00038",
+        "sender_name": "Shell Corp BVI",
+        "receiver_name": "Offshore Trust S.A.",
+        "amount": 6000000,
+        "currency": "USD",
+        "description": "Panama trust fund transfer",
+        "sender_account": "VG11BVI0000000000123456",
+        "receiver_account": "",
+        "timestamp": "2024-10-15T13:00:00Z",
+        "metadata": {
+          "source": "trust",
+          "channel": "private_banking"
+        }
+      },
+      "ground_truth": {
+        "persons": [],
+        "companies": ["Shell Corp BVI", "Offshore Trust S.A."],
+        "countries": ["Panama"],
+        "risk_level": "CRITICAL",
+        "risk_score": 95,
+        "sanctions_hits": ["Shell Corp BVI"],
+        "offshore_jurisdiction": true
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00039",
+        "sender_name": "Small Business LLC",
+        "receiver_name": "Local Bank Inc",
+        "amount": 8000,
+        "currency": "USD",
+        "description": "Business loan repayment",
+        "sender_account": "US22CHASE1234567890123",
+        "receiver_account": "US11WELLS0987654321098",
+        "timestamp": "2024-10-20T11:00:00Z",
+        "metadata": {
+          "source": "loan",
+          "channel": "online"
+        }
+      },
+      "ground_truth": {
+        "persons": [],
+        "companies": ["Small Business LLC", "Local Bank Inc"],
+        "countries": [],
+        "risk_level": "LOW",
+        "risk_score": 20,
+        "sanctions_hits": [],
+        "offshore_jurisdiction": false
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00040",
+        "sender_name": "Sanctioned Entity Co",
+        "receiver_name": "Narco Capital S.A.",
+        "amount": 3500000,
+        "currency": "USD",
+        "description": "Transfer to known sanctioned entity",
+        "sender_account": "",
+        "receiver_account": "",
+        "timestamp": "2024-10-25T16:00:00Z",
+        "metadata": {
+          "source": "wire_transfer",
+          "channel": "dark_web"
+        }
+      },
+      "ground_truth": {
+        "persons": [],
+        "companies": ["Sanctioned Entity Co", "Narco Capital S.A."],
+        "countries": [],
+        "risk_level": "CRITICAL",
+        "risk_score": 100,
+        "sanctions_hits": ["Sanctioned Entity Co", "Narco Capital S.A."],
+        "offshore_jurisdiction": false
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00041",
+        "sender_name": "Belize Holdings Ltd",
+        "receiver_name": "Offshore Corp PA",
+        "amount": 1800000,
+        "currency": "USD",
+        "description": "Belize to Panama transfer",
+        "sender_account": "BZ123456789012345678901",
+        "receiver_account": "",
+        "timestamp": "2024-10-30T14:30:00Z",
+        "metadata": {
+          "source": "wire_transfer",
+          "channel": "private_banking"
+        }
+      },
+      "ground_truth": {
+        "persons": [],
+        "companies": ["Belize Holdings Ltd", "Offshore Corp PA"],
+        "countries": ["Belize", "Panama"],
+        "risk_level": "HIGH",
+        "risk_score": 76,
+        "sanctions_hits": [],
+        "offshore_jurisdiction": true
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00042",
+        "sender_name": "Grocery Store Inc",
+        "receiver_name": "Food Distributors Ltd",
+        "amount": 3000,
+        "currency": "USD",
+        "description": "Weekly food supply purchase",
+        "sender_account": "US22CHASE1234567890123",
+        "receiver_account": "US11WELLS0987654321098",
+        "timestamp": "2024-11-01T07:00:00Z",
+        "metadata": {
+          "source": "purchase_order",
+          "channel": "online"
+        }
+      },
+      "ground_truth": {
+        "persons": [],
+        "companies": ["Grocery Store Inc", "Food Distributors Ltd"],
+        "countries": [],
+        "risk_level": "LOW",
+        "risk_score": 8,
+        "sanctions_hits": [],
+        "offshore_jurisdiction": false
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00043",
+        "sender_name": "Vanuatu Assets Ltd",
+        "receiver_name": "Offshore Trust Co",
+        "amount": 2200000,
+        "currency": "USD",
+        "description": "Vanuatu asset protection transfer",
+        "sender_account": "VU123456789012345678",
+        "receiver_account": "",
+        "timestamp": "2024-11-05T12:00:00Z",
+        "metadata": {
+          "source": "trust",
+          "channel": "advisor"
+        }
+      },
+      "ground_truth": {
+        "persons": [],
+        "companies": ["Vanuatu Assets Ltd", "Offshore Trust Co"],
+        "countries": ["Vanuatu"],
+        "risk_level": "MEDIUM",
+        "risk_score": 42,
+        "sanctions_hits": [],
+        "offshore_jurisdiction": true
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00044",
+        "sender_name": "Netflix Inc",
+        "receiver_name": "Content Providers Ltd",
+        "amount": 100000,
+        "currency": "USD",
+        "description": "Content licensing agreement payment",
+        "sender_account": "US64SVBK00000000012345",
+        "receiver_account": "US64SVBK00000000098765",
+        "timestamp": "2024-11-10T09:30:00Z",
+        "metadata": {
+          "source": "contract",
+          "channel": "online"
+        }
+      },
+      "ground_truth": {
+        "persons": [],
+        "companies": ["Netflix Inc", "Content Providers Ltd"],
+        "countries": [],
+        "risk_level": "LOW",
+        "risk_score": 16,
+        "sanctions_hits": [],
+        "offshore_jurisdiction": false
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00045",
+        "sender_name": "Dark Money LLC",
+        "receiver_name": "Shell Corp BVI",
+        "amount": 5500000,
+        "currency": "USD",
+        "description": "High value transfer to offshore entity",
+        "sender_account": "",
+        "receiver_account": "VG11BVI0000000000123456",
+        "timestamp": "2024-11-15T18:00:00Z",
+        "metadata": {
+          "source": "wire_transfer",
+          "channel": "private_banking"
+        }
+      },
+      "ground_truth": {
+        "persons": [],
+        "companies": ["Dark Money LLC", "Shell Corp BVI"],
+        "countries": [],
+        "risk_level": "CRITICAL",
+        "risk_score": 96,
+        "sanctions_hits": ["Dark Money LLC", "Shell Corp BVI"],
+        "offshore_jurisdiction": true
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00046",
+        "sender_name": "Narco Capital S.A.",
+        "receiver_name": "Panama Corp Ltd",
+        "amount": 4500000,
+        "currency": "USD",
+        "description": "Large transfer to Panama corporation",
+        "sender_account": "",
+        "receiver_account": "PA4567890123456789012345",
+        "timestamp": "2024-11-20T20:30:00Z",
+        "metadata": {
+          "source": "wire_transfer",
+          "channel": "dark_web"
+        }
+      },
+      "ground_truth": {
+        "persons": [],
+        "companies": ["Narco Capital S.A.", "Panama Corp Ltd"],
+        "countries": ["Panama"],
+        "risk_level": "CRITICAL",
+        "risk_score": 98,
+        "sanctions_hits": ["Narco Capital S.A."],
+        "offshore_jurisdiction": true
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00047",
+        "sender_name": "Seychelles Holdings Ltd",
+        "receiver_name": "Offshore Corp VG",
+        "amount": 1600000,
+        "currency": "USD",
+        "description": "Seychelles to BVI asset transfer",
+        "sender_account": "SC1234567890123456789012",
+        "receiver_account": "VG11BVI0000000000123456",
+        "timestamp": "2024-11-25T11:00:00Z",
+        "metadata": {
+          "source": "wire_transfer",
+          "channel": "private_banking"
+        }
+      },
+      "ground_truth": {
+        "persons": [],
+        "companies": ["Seychelles Holdings Ltd", "Offshore Corp VG"],
+        "countries": ["Seychelles", "British Virgin Islands"],
+        "risk_level": "HIGH",
+        "risk_score": 71,
+        "sanctions_hits": [],
+        "offshore_jurisdiction": true
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00048",
+        "sender_name": "University of Oxford",
+        "receiver_name": "Academic Publisher Ltd",
+        "amount": 25000,
+        "currency": "GBP",
+        "description": "Journal subscription renewal",
+        "sender_account": "GB33MIDL07009312345678",
+        "receiver_account": "GB29NWBK60161331926819",
+        "timestamp": "2024-12-01T10:00:00Z",
+        "metadata": {
+          "source": "subscription",
+          "channel": "online"
+        }
+      },
+      "ground_truth": {
+        "persons": [],
+        "companies": ["University of Oxford", "Academic Publisher Ltd"],
+        "countries": [],
+        "risk_level": "LOW",
+        "risk_score": 12,
+        "sanctions_hits": [],
+        "offshore_jurisdiction": false
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00049",
+        "sender_name": "Cook Islands Trust",
+        "receiver_name": "Offshore Corp PA",
+        "amount": 3200000,
+        "currency": "USD",
+        "description": "Cook Islands to Panama trust transfer",
+        "sender_account": "CK123456789012345678",
+        "receiver_account": "",
+        "timestamp": "2024-12-05T14:00:00Z",
+        "metadata": {
+          "source": "trust",
+          "channel": "private_banking"
+        }
+      },
+      "ground_truth": {
+        "persons": [],
+        "companies": ["Cook Islands Trust", "Offshore Corp PA"],
+        "countries": ["Cook Islands", "Panama"],
+        "risk_level": "HIGH",
+        "risk_score": 73,
+        "sanctions_hits": [],
+        "offshore_jurisdiction": true
+      }
+    },
+    {
+      "transaction": {
+        "id": "TXN-2024-00050",
+        "sender_name": "Marshall Islands Corp",
+        "receiver_name": "Nauru Holdings Ltd",
+        "amount": 2800000,
+        "currency": "USD",
+        "description": "High-risk offshore transfer through Nauru",
+        "sender_account": "MH678901234567890123456",
+        "receiver_account": "",
+        "timestamp": "2024-12-10T17:30:00Z",
+        "metadata": {
+          "source": "wire_transfer",
+          "channel": "private_banking"
+        }
+      },
+      "ground_truth": {
+        "persons": [],
+        "companies": ["Marshall Islands Corp", "Nauru Holdings Ltd"],
+        "countries": ["Marshall Islands", "Nauru"],
+        "risk_level": "HIGH",
+        "risk_score": 78,
+        "sanctions_hits": [],
+        "offshore_jurisdiction": true
+      }
+    }
+  ]
+}

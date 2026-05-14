@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m alembic revision --autogenerate -m \"initial schema\")",
+      "Bash(python -m alembic revision -m \"initial schema\")",
+      "Bash(python -m alembic current)",
+      "Bash(python -m alembic history)",
+      "Bash(python -m alembic upgrade head)",
+      "Bash(python *)"
+    ]
+  }
+}
